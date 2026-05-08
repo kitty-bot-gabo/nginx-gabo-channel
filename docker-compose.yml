@@ -1,0 +1,15 @@
+services:
+  gabo-channel-web:
+    build: .
+    image: gabo-channel-nginx:latest
+    container_name: gabo-channel-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    networks:
+      - web
+
+networks:
+  web:
+    name: web
+    driver: bridge
